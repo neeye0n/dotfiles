@@ -1,13 +1,16 @@
-local vars     = require("vars")
-local noct     = vars.noctalia
-local launcher = vars.scripts .. "/app-launcher.sh"
+local vars      = require("vars")
+local bind      = require("lib.bind")
+local dbnc      = require("lib.debounce")
 
-local KEYBIND  = {
-    LAUNCHER = "SUPER_L",
-    LOCK = ("%s + L"):format(vars.mainMod),
-    SETTINGS = ("%s + T"):format(vars.mainMod),
+local mod       = vars.mainMod
+local noct      = vars.noctalia
+local launcher  = vars.scripts .. "/app-launcher.sh"
+local ipc_delay = 100
+
+local binds     = {
+    { "SUPER_L",     dbnc.exec_cmd(launcher, ipc_delay),                   "Toggle launcher", { release = true } },
+    { mod .. " + L", dbnc.exec_cmd(noct .. " session lock", ipc_delay),    "Lock screen" },
+    { mod .. " + T", dbnc.exec_cmd(noct .. " settings-toggle", ipc_delay), "Toggle settings" },
 }
 
-hl.bind(KEYBIND.LAUNCHER, hl.dsp.exec_cmd(launcher), { description = "Toggle launcher", release = true })
-hl.bind(KEYBIND.LOCK, hl.dsp.exec_cmd(noct .. " session lock"), { description = "Lock screen" })
-hl.bind(KEYBIND.SETTINGS, hl.dsp.exec_cmd(noct .. " settings-toggle"), { description = "Toggle settings" })
+bind.all(binds)

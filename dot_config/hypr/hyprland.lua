@@ -11,6 +11,7 @@ for _, mod in ipairs({ "vars", "environment", "monitors", "inputs", "animations"
 end
 
 require("vars")
+require("./lib/*")
 require("environment")
 require("startup")
 require("monitors") -- Auto Generated from nwg-displays
