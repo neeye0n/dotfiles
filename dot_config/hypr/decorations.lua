@@ -20,7 +20,7 @@ hl.config({
     general = {
         gaps_in = 7,
         gaps_out = 14,
-        border_size = 2,
+        border_size = vars.default_border_size,
     },
     decoration = {
         dim_special = 0.3,

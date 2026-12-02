@@ -25,7 +25,10 @@ local vars = {
     pointer_size          = "32",
 
     -- nvidia gpu flag
-    is_gpu_nvidia         = false
+    is_gpu_nvidia         = false,
+
+    -- border size
+    default_border_size   = 2
 }
 
 return vars

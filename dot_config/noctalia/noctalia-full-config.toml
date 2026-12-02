@@ -71,6 +71,9 @@ order = [ "default", "bottom", "left", "right" ]
         [bar.bottom.dead_zone]
         click_through = false
 
+            [bar.bottom.dead_zone.actions]
+            right = "none"
+
     [bar.default]
     auto_hide = false
     auto_hide_delay_ms = 0
@@ -267,7 +270,7 @@ show_avatar_border = true
 show_session_button = false
 show_shortcut_labels = false
 sidebar = "compact"
-sidebar_section = "compact"
+sidebar_section = "none"
 width = 670
 
     [control_center.calendar]
@@ -999,6 +1002,7 @@ type = "custom_button"
 
     [widget.Cheetsheet.actions]
     left = "exec ~/.scripts/cheetsheet.sh"
+    right = "exec kitty"
 
 [widget.active_window]
 display = "text_only"
