@@ -1,28 +1,36 @@
-local winRules = require("lib.windowrules")
+local wr = require("lib.windowrules")
 
-local rgx = {
-    thunarModals = {
-        class = "^(.*[Tt]hunar.*)$",
-        title = "^(.*([Rr]ename|[Cc]onfirm|[Pp]roperties|[Pp]ermissions|File Operation Progress).*)$",
-    },
-    desktopPortal = { class = "^.*(xdg-desktop-portal).*$" },
-    picture_in_picture = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" }
-}
+wr.apply_all({
 
-winRules.opaque({ rgx.desktopPortal, rgx.thunarModals })
-
-winRules.dialog(
-    rgx.desktopPortal,
-    "max(monitor_w, monitor_h)*0.40",
-    "min(monitor_w, monitor_h)*0.45"
-)
-winRules.dialog(rgx.thunarModals)
-
-winRules.dialog(
-    rgx.picture_in_picture,
-    "max(monitor_w, monitor_h)*0.25",
-    "min(monitor_w, monitor_h)*0.25",
+    -- Portals
     {
-        keep_aspect_ratio = true,
-        pin = true
-    })
+        name  = "portals",
+        match = {
+            class = "^(org\\.freedesktop\\.impl\\.portal\\.desktop\\.(gtk|hyprland)|.*xdg-desktop-portal.*)$",
+        },
+        roles = { "dialog", "opaque", "dimmed" },
+        size  = wr.scaled(0.40, 0.45),
+    },
+
+    -- Thunar modals
+    {
+        name  = "thunar-modals",
+        match = {
+            class = "^(.*[Tt]hunar.*)$",
+            title = "^(.*([Rr]ename|[Cc]onfirm|[Pp]roperties|[Pp]ermissions|File Operation Progress).*)$",
+        },
+        roles = { "dialog", "opaque" },
+        extra = {
+            move = { "cursor_x - (window_w * 0.5)", "cursor_y - (window_h * 0.5)" }
+        }
+    },
+
+    -- Picture-in-picture
+    {
+        name  = "picture-in-picture",
+        match = { title = "^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$" },
+        roles = { "dialog" },
+        size  = wr.scaled(0.25, 0.25),
+        extra = { keep_aspect_ratio = true, pin = true },
+    },
+})

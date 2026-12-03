@@ -1,51 +1,71 @@
-local winRules = require("lib.windowrules")
+local wr = require("lib.windowrules")
 
-local rgx = {
-    Steam = { class = "^(.*[Ss]team.*)$", initial_class = "^[Ss]team$" },
-    Browsers = { class = "^(.*brave-browser.*|.*brave-origin.*|.*[hH]elium.*)$" },
-    GtkSettings = { class = "^nwg-look$" },
-    DisplaySettings = { class = "^nwg-displays$" },
-    Qt6Settings = { class = "^qt6ct$" },
-    Ristretto = "^org\\.xfce\\.ristretto$",
-    VolumeControl = { class = "^org\\.pulseaudio\\.pavucontrol$" },
-    BluetoothMgr = { class = "^blueman-manager$" },
-    Terminals = { class = "^(.*[kK]itty.*|.*[aA]lacritty.*)$" },
-}
+wr.apply_all({
+    {
+        name  = "browsers",
+        match = { class = "^(.*brave-browser.*|.*brave-origin.*|.*[hH]elium.*)$" },
+        roles = { "opaque", "maximized" },
+        -- For browser gaming, add: extra = { render_unfocused = true }
+    },
 
--- Utility & Terminal Popups
-winRules.popup(rgx.VolumeControl, "1200", "600")
-winRules.popup(rgx.BluetoothMgr, "600", "300")
-winRules.popup(
-    rgx.Terminals,
-    "max(monitor_w, monitor_h)*0.34",
-    "min(monitor_w, monitor_h)*0.40"
-)
+    -- Steam. class AND initial_class must both match, which should already
+    {
+        name  = "steam",
+        match = { class = "^(.*[Ss]team.*)$", initial_class = "^[Ss]team$" },
+        roles = { "popup", "opaque" },
+    },
 
-winRules.popup({
-    rgx.Qt6Settings,
-    rgx.GtkSettings,
-    rgx.DisplaySettings,
+    -- Image viewer
+    {
+        name  = "ristretto",
+        match = { class = "^org\\.xfce\\.ristretto$" },
+        roles = { "opaque" },
+    },
+
+    -- Utility popups
+    {
+        name  = "pavucontrol",
+        match = { class = "^org\\.pulseaudio\\.pavucontrol$" },
+        roles = { "popup", "opaque" },
+        size  = { 1200, 600 },
+    },
+    {
+        name  = "blueman",
+        match = { class = "^blueman-manager$" },
+        roles = { "popup", "opaque" },
+        size  = { 600, 300 },
+    },
+
+    -- Annotator
+    {
+        name  = "satty",
+        match = { class = "^[sS]atty" },
+        roles = { "popup", "opaque" },
+        size  = wr.monitor(0.60, 0.60),
+    },
+
+    -- Terminals
+    {
+        name  = "terminals",
+        match = { class = "^(.*[kK]itty.*|.*[aA]lacritty.*)$" },
+        roles = { "popup" },
+        size  = wr.scaled(0.34, 0.40),
+    },
+
+    -- Settings apps
+    {
+        name  = "nwg-look",
+        match = { class = "^nwg-look$" },
+        roles = { "popup", "opaque" },
+    },
+    {
+        name  = "nwg-displays",
+        match = { class = "^nwg-displays$" },
+        roles = { "popup", "opaque" },
+    },
+    {
+        name  = "qt6ct",
+        match = { class = "^qt6ct$" },
+        roles = { "popup", "opaque" },
+    },
 })
-
--- Opaque-only apps (100% opaque)
-winRules.opaque({
-    rgx.Browsers,
-    rgx.Steam,
-    rgx.GtkSettings,
-    rgx.Qt6Settings,
-    rgx.DisplaySettings,
-    rgx.Ristretto,
-})
-
--- Browsers (start maximized)
-hl.window_rule({
-    match    = { rgx.Browsers },
-    maximize = true,
-})
-
--- For Browser Gaming
--- -- Helium browser background rendering
--- hl.window_rule({
---     match            = { class = "^(.*[hH]elium.*)$" },
---     render_unfocused = true,
--- })

@@ -1,15 +1,6 @@
-local vars = require("vars")
-local winRules = require("lib.windowrules")
+local wr = require("lib.windowrules")
 
-local rgx = {
-    noctSettings = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" },
-    screenSharePicker = { class = "^hyprland-share-picker$" },
-    gnomePolkitAuthAgent = { class = "^polkit-gnome-authentication-agent-1$" },
-    portals = { class = "^org\\.freedesktop\\.impl\\.portal\\.desktop\\.(gtk|hyprland)$" },
-    networkMgr = { class = "^nm-connection-editor$" },
-}
-
--- Noctalia shell layers & settings
+-- Noctalia shell layers
 hl.layer_rule({
     name         = "noctalia",
     match        = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$" },
@@ -19,19 +10,26 @@ hl.layer_rule({
     blur_popups  = true,
 })
 
-winRules.popup(
-    rgx.noctSettings,
-    "monitor_w*0.70",
-    "monitor_h*0.70"
-)
-
--- Hyprland screen-share picker
-winRules.dialog(rgx.screenSharePicker)
-
--- System auth, portals & network editor (100% opaque)
-winRules.opaque({
-    rgx.screenSharePicker,
-    rgx.gnomePolkitAuthAgent,
-    rgx.portals,
-    rgx.networkMgr,
+wr.apply_all({
+    {
+        name  = "noctalia-settings",
+        match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" },
+        roles = { "popup" },
+        size  = wr.monitor(0.70, 0.70),
+    },
+    {
+        name  = "screenshare-picker",
+        match = { class = "^hyprland-share-picker$" },
+        roles = { "dialog", "opaque" },
+    },
+    {
+        name  = "polkit-agent",
+        match = { class = "^polkit-gnome-authentication-agent-1$" },
+        roles = { "dialog", "dimmed", "opaque" },
+    },
+    {
+        name  = "network-editor",
+        match = { class = "^nm-connection-editor$" },
+        roles = { "opaque" },
+    },
 })
