@@ -64,9 +64,10 @@ wr.apply_all({
         roles = { "popup", "opaque" },
     },
     {
-        name  = "qt6ct",
-        match = { class = "^qt6ct$" },
+        name  = "qt5-6",
+        match = { class = "^(qt6ct|qt5ct)$" },
         roles = { "popup", "opaque" },
+        size  = wr.monitor(0.40, 0.70),
     },
 
     -- Others
