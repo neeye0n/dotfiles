@@ -7,7 +7,7 @@ local noct                = vars.noctalia
 local ss_filename_pattern = "screenshot-%Y%m%d-%H%M%S"
 local screenshot_dir      = vars.home .. "/Pictures/Screenshots"
 local save_flags          = ("--filename-pattern %s --directory %s"):format(ss_filename_pattern, screenshot_dir)
-local annotator           = ("%s/satty.sh %s"):format(vars.scripts, screenshot_dir)
+local annotator           = ("%s/annotator.sh %s"):format(vars.scripts, screenshot_dir)
 local screen_recorder     = noct .. "plugin noctalia/screen_recorder:service all toggle "
 
 local binds               = {

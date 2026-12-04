@@ -33,4 +33,13 @@ wr.apply_all({
         size  = wr.scaled(0.25, 0.25),
         extra = { keep_aspect_ratio = true, pin = true },
     },
+
+    -- Cheetsheet
+    {
+        name  = "Cheetsheet",
+        match = { class = "^[kK]eybinds-[pP]opup$", title = "^[kK]eybinds" },
+        roles = { "dialog" },
+        size  = wr.monitor(0.29, 0.60),
+    },
+
 })

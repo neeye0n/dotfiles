@@ -15,8 +15,8 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Installers to run, in order. Append new ones here.
 SCRIPTS=(
-  "setup-greeter.sh"
-  "setup-rgb.sh"
+  "setup/setup-greeter.sh"
+  "setup/setup-rgb.sh"
 )
 
 # Run each one. set -e stops the run if any installer fails.

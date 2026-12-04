@@ -8,7 +8,7 @@ wr.apply_all({
         -- For browser gaming, add: extra = { render_unfocused = true }
     },
 
-    -- Steam. class AND initial_class must both match, which should already
+    -- Steam
     {
         name  = "steam",
         match = { class = "^(.*[Ss]team.*)$", initial_class = "^[Ss]team$" },
@@ -68,4 +68,12 @@ wr.apply_all({
         match = { class = "^qt6ct$" },
         roles = { "popup", "opaque" },
     },
+
+    -- Others
+    {
+        name  = "spotify",
+        match = { class = "^[Ss]potify$" },
+        roles = { "popup" },
+        size  = wr.monitor(0.50, 0.70),
+    }
 })

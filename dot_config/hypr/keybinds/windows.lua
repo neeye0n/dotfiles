@@ -26,22 +26,20 @@ local binds = {
     { mod .. " + CTRL + ALT + right",   hl.dsp.window.move({ workspace = "r+1" }),                           "Move to next workspace" },
     { mod .. " + CTRL + ALT + left",    hl.dsp.window.move({ workspace = "r-1" }),                           "Move to previous workspace" },
 
-    -- Move window to workspace 1–10
-    { mod .. " + SHIFT + 1",            hl.dsp.window.move({ workspace = 1 }),                               "Move to workspace 1" },
-    { mod .. " + SHIFT + 2",            hl.dsp.window.move({ workspace = 2 }),                               "Move to workspace 2" },
-    { mod .. " + SHIFT + 3",            hl.dsp.window.move({ workspace = 3 }),                               "Move to workspace 3" },
-    { mod .. " + SHIFT + 4",            hl.dsp.window.move({ workspace = 4 }),                               "Move to workspace 4" },
-    { mod .. " + SHIFT + 5",            hl.dsp.window.move({ workspace = 5 }),                               "Move to workspace 5" },
-    { mod .. " + SHIFT + 6",            hl.dsp.window.move({ workspace = 6 }),                               "Move to workspace 6" },
-    { mod .. " + SHIFT + 7",            hl.dsp.window.move({ workspace = 7 }),                               "Move to workspace 7" },
-    { mod .. " + SHIFT + 8",            hl.dsp.window.move({ workspace = 8 }),                               "Move to workspace 8" },
-    { mod .. " + SHIFT + 9",            hl.dsp.window.move({ workspace = 9 }),                               "Move to workspace 9" },
-    { mod .. " + SHIFT + 0",            hl.dsp.window.move({ workspace = 10 }),                              "Move to workspace 10" },
-
     -- Drag and resize via mouse
     { mod .. " + mouse:272",            hl.dsp.window.drag(),                                                "Drag window",               { mouse = true } },
     -- TODO: Verify how this fires
     -- { mod .. " + mouse:273",            hl.dsp.window.resize(),                                                "Resize window",           { release = true } },
 }
+
+-- Move window to workspace 1–10;
+for i = 1, 10 do
+    local key = ("%s + SHIFT + %d"):format(mod, i % 10)
+    table.insert(binds, {
+        key,
+        hl.dsp.window.move({ workspace = i }),
+        "Move window to workspace " .. i
+    })
+end
 
 bind.all(binds)

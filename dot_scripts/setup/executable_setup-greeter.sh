@@ -17,6 +17,13 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 
+# Resolve the invoking user rather than root.
+TARGET_USER="${SUDO_USER:-${USER:-$(id -un)}}"
+if [[ -z "$TARGET_USER" || "$TARGET_USER" == "root" ]]; then
+  echo "Error: could not determine a non-root target user (SUDO_USER is unset)." >&2
+  exit 1
+fi
+
 # Note when an existing config is about to be overwritten.
 [[ -f "$GREETER_CONF" ]] && echo "Existing ${GREETER_CONF} found, replacing..."
 
@@ -28,13 +35,13 @@ install -d -m 755 "$GREETER_DIR"
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 
-# Quoted heredoc: the TOML is written literally, with no shell expansion.
-cat > "$tmp" <<'EOF'
+# Unquoted heredoc so ${TARGET_USER} expands into the TOML output.
+cat > "$tmp" <<EOF
 [session]
 default="hyprland"
 
 [user]
-default="neon"
+default="${TARGET_USER}"
 
 [appearance]
 hide_logo=true
@@ -49,4 +56,4 @@ install -m 644 "$tmp" "$GREETER_CONF"
 # Optionally hand the file to the greeter's service account.
 [[ -z "$GREETER_OWNER" ]] || chown "$GREETER_OWNER" "$GREETER_CONF"
 
-echo "Wrote ${GREETER_CONF}"
+echo "Wrote ${GREETER_CONF} for user '${TARGET_USER}'"
