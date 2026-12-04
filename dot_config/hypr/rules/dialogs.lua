@@ -39,7 +39,7 @@ wr.apply_all({
         name  = "Cheetsheet",
         match = { class = "^[kK]eybinds-[pP]opup$", title = "^[kK]eybinds" },
         roles = { "dialog" },
-        size  = wr.monitor(0.29, 0.60),
+        size  = wr.monitor(0.55, 0.67),
     },
 
 })
