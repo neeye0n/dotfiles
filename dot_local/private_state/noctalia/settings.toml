@@ -3,9 +3,6 @@ config_version = 20
 [accessibility]
 ui_scale = 0.9000000059604645
 
-[audio]
-sound_volume = 0.7999999821186066
-
 [bar]
 order = [ "default", "bottom", "left", "right" ]
 
@@ -109,9 +106,6 @@ sidebar_section = "none"
 
     [[control_center.shortcuts]]
     type = "noctalia/screen_recorder:toggle"
-
-[location]
-address = "Lipa, Philippines"
 
 [lockscreen]
 blur_intensity = 0.5999999865889549
@@ -270,9 +264,14 @@ time_format = "{:%I:%M %p}"
         variant = "destructive"
 
 [theme]
+community_palette = "Noctalia Classic"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-tonal-spot"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "qt" ]
+    community_ids = [ "spicetify-noctalia", "vscode" ]
 
 [wallpaper]
 directory_dark = "/home/neon/Pictures/Wallpapers/"
@@ -307,7 +306,7 @@ type = "custom_button"
 display = "text_only"
 font_scale = 0.95
 interactive = false
-max_length = 250
+max_length = 200
 min_length = 10
 
 [widget.clock]
@@ -319,7 +318,7 @@ font_scale = 0.95
 glyph_position = "after"
 hide_album_art = true
 hide_when_no_media = true
-max_length = 250
+max_length = 200
 min_length = 10
 title_scroll = "on_hover"
 

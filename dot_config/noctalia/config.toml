@@ -1,0 +1,5 @@
+[include]
+autoload = false
+files = [
+  "~/.config/noctalia/local-location.toml"
+]
