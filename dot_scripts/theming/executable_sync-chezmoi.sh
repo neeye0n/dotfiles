@@ -8,10 +8,8 @@ local_dir_xdg="${XDG_CONFIG_HOME:-$HOME/.local}"
 managed_configs=(
   # "$config_dir_xdg/starship.toml"
   "$config_dir_xdg/fastfetch/config.jsonc"
-  "$config_dir_xdg/noctalia/noctalia-full-config.toml"
   "$local_dir_xdg/state/noctalia/settings.toml"
   "$local_dir_xdg/state/noctalia/state.toml"
-  "$local_dir_xdg/state/noctalia/plugins/materialized"
 )
 
 for cfg in "${managed_configs[@]}"; do
