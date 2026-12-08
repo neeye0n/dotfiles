@@ -107,6 +107,36 @@ sidebar_section = "none"
     [[control_center.shortcuts]]
     type = "noctalia/screen_recorder:toggle"
 
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 312.0
+    cy = 1040.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "local/remind-keybinds:remind-keybinds"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        background_color = "surface"
+        background_opacity = 0.8
+        background_padding = 10
+        background_radius = 12
+
+[hooks]
+colors_changed = "~/.scripts/theme-sync.sh"
+
 [lockscreen]
 blur_intensity = 0.5999999865889549
 tint_intensity = 0.4999999888241291
@@ -187,7 +217,22 @@ media = false
 hide_inactive = true
 
 [plugins]
-enabled = [ "noctalia/screen_recorder", "vn1k/icons" ]
+enabled = [ "noctalia/screen_recorder", "vn1k/icons", "local/remind-keybinds" ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+    [[plugins.source]]
+    kind = "path"
+    location = "~/.config/noctalia/plugins"
+    name = "my-plugins"
 
 [shell]
 avatar_path = "/home/neon/.config/hypr/assets/image.jpg"
@@ -282,13 +327,13 @@ transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", 
     recursive = false
 
     [wallpaper.default]
-    path = "/home/neon/Pictures/Wallpapers/mmAir_-_Astray.png"
+    path = "/home/neon/Pictures/Wallpapers/1783146009045461.jpg"
 
     [wallpaper.last]
-    path = "/home/neon/Pictures/Wallpapers/mmAir_-_Astray.png"
+    path = "/home/neon/Pictures/Wallpapers/1783146009045461.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/neon/Pictures/Wallpapers/mmAir_-_Astray.png"
+    path = "/home/neon/Pictures/Wallpapers/1783146009045461.jpg"
 
 [widget.Terminal]
 glyph = "terminal-2"
