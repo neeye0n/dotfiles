@@ -1,10 +1,10 @@
-id          = "local/remind-keybinds"
-name        = "Keybind Reminders"
-version     = "0.1.0"
-plugin_api  = 51
-author      = "local"
+id = "local/remind-keybinds"
+name = "Keybind Reminders"
+version = "0.1.0"
+plugin_api = 56
+author = "local"
 description = "Stylized keybind reminder."
 
 [[desktop_widget]]
-id    = "remind-keybinds"
+id = "remind-keybinds"
 entry = "widget.luau"

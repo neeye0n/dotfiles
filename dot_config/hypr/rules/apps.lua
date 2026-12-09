@@ -15,6 +15,13 @@ wr.apply_all({
         roles = { "popup", "opaque" },
     },
 
+    -- Lutris
+    {
+        name  = "Lutris",
+        match = { class = "^net\\.lutris\\.Lutris$", initial_class = "^net\\.lutris\\.Lutris$" },
+        roles = { "popup", "opaque" },
+    },
+
     -- Image viewer
     {
         name  = "ristretto",

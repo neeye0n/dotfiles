@@ -54,12 +54,12 @@ end
 local function loadBinds()
   local ok = noctalia.runAsync({ "hyprctl", "binds", "-j" }, function(res)
     if res.exitCode ~= 0 then
-      noctalia.log("hellodesktop: hyprctl failed: " .. tostring(res.stderr))
+      noctalia.log("remind-keybinds: hyprctl failed: " .. tostring(res.stderr))
       return
     end
     local data, err = noctalia.json.decode(res.stdout)
     if data == nil then
-      noctalia.log("hellodesktop: json error: " .. tostring(err))
+      noctalia.log("remind-keybinds: json error: " .. tostring(err))
       return
     end
     local out = {}
@@ -82,16 +82,16 @@ local function loadBinds()
     lines = out
     idx = 1
     lineStart = noctalia.nowMs()
-    noctalia.log("hellodesktop: loaded " .. #out .. " binds")
+    noctalia.log("remind-keybinds: loaded " .. #out .. " binds")
   end)
-  if not ok then noctalia.log("hellodesktop: could not start hyprctl") end
+  if not ok then noctalia.log("remind-keybinds: could not start hyprctl") end
 end
 
 local function cycleOf(line)
   return #line * TYPE_MS + HOLD_MS + #line * DELETE_MS + GAP_MS
 end
 
-noctalia.log("hellodesktop: script loaded")
+noctalia.log("remind-keybinds: script loaded")
 noctalia.setUpdateInterval(50)
 loadBinds()
 
@@ -142,3 +142,4 @@ function update()
     color = "primary",
   }))
 end
+
