@@ -20,7 +20,16 @@ wr.apply_all({
         name  = "Lutris",
         match = { class = "^net\\.lutris\\.Lutris$", initial_class = "^net\\.lutris\\.Lutris$" },
         roles = { "popup", "opaque" },
+        size  = wr.monitor(0.50, 0.70),
     },
+
+    -- ProtonUp-Qt
+    {
+        name  = "ProtonUp-Qt",
+        match = { class = "^net\\.davidotek\\.pupgui2$" },
+        roles = { "popup", "opaque" },
+    },
+
 
     -- Image viewer
     {

@@ -25,6 +25,19 @@ wr.apply_all({
         }
     },
 
+    -- FileRoller
+    {
+        name  = "file-roller",
+        match = {
+            class = "^org\\.gnome\\.FileRoller$",
+            title = "^(.*([Ee]xtract).*)$",
+        },
+        roles = { "dialog", "opaque" },
+        extra = {
+            move = { "cursor_x - (window_w * 0.5)", "cursor_y - (window_h * 0.5)" }
+        }
+    },
+
     -- Picture-in-picture
     {
         name  = "picture-in-picture",
