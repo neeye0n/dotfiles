@@ -7,9 +7,10 @@ local windowkill = vars.scripts .. "/killwindow.sh"
 
 local binds      = {
     -- Window state
-    { "ALT + F4",    hl.dsp.window.close(),                                               "Close window" },
-    { mod .. " + W", hl.dsp.window.float({ action = "toggle" }),                          "Toggle floating" },
-    { mod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }), "Toggle fullscreen" },
+    { "ALT + F4",           hl.dsp.window.close(),                                                "Close window" },
+    { mod .. " + W",        hl.dsp.window.float({ action = "toggle" }),                           "Toggle floating" },
+    { mod .. " + F",        hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }),  "Toggle maximized" },
+    { mod .. "+ SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), "Toggle fullscreen" },
     { "ALT + tab", function()
         hl.dispatch(hl.dsp.window.cycle_next())
         hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))

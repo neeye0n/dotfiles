@@ -17,11 +17,9 @@ OUTPUT_FILE="$OUTPUT_DIR/screenshot-$(date '+%Y%m%d-%H%M%S')-satty.png"
 
 ## Determine whether to use native satty or flatpak
 if command -v satty &>/dev/null; then
-##   TODO: Revert/Remove GDK_BACKEND once fixed
-##   Reference Issue: https://github.com/Satty-org/Satty/issues/831
-    SATTY_CMD=(env GDK_BACKEND=x11 satty)
+    SATTY_CMD=(satty)
 else
-    SATTY_CMD=(flatpak run --env=GDK_BACKEND=x11 org.satty.Satty)
+    SATTY_CMD=(flatpak run org.satty.Satty)
 fi
 
 ## Run noctalia screenshot-region piped to Satty

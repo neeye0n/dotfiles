@@ -92,5 +92,12 @@ wr.apply_all({
         match = { class = "^[Ss]potify$" },
         roles = { "popup" },
         size  = wr.monitor(0.50, 0.70),
-    }
+    },
+
+    -- Games
+    {
+        name  = "pdn",
+        match = { class = "^projectduck_x64.exe$", title = "^Project Duck$" },
+        roles = { "popup", "opaque" },
+    },
 })
